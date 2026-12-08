@@ -1,0 +1,8 @@
+asyncvnc==1.3.0
+pygame==2.6.1
+numpy>=2.0
+
+# asyncvnc implements VNC's DES challenge as single-key TripleDES, which
+# cryptography has deprecated and says it will remove. Password auth breaks
+# outright when it goes, so hold below the next major.
+cryptography>=42,<51

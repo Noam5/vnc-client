@@ -1,0 +1,37 @@
+[package]
+name = "vnc-client"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "vnc_client"
+path = "src/lib.rs"
+
+[[bin]]
+name = "vnc-client"
+path = "src/main.rs"
+
+[dependencies]
+sdl2 = { version = "0.37", features = ["bundled", "static-link", "unsafe_textures"] }
+tokio = { version = "1", features = ["rt", "net", "io-util", "time", "sync", "macros"] }
+tokio-rustls = "0.26"
+rustls = "0.23"
+x509-parser = "0.16"
+sha2 = "0.10"
+des = "0.8"
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+zbus = { version = "4", default-features = false, features = ["async-io"] }
+fontdue = "0.9"
+tiny-skia = "0.11"
+png = "0.17"
+clap = { version = "4", features = ["derive"] }
+signal-hook = "0.3"
+libc = "0.2"
+
+[dev-dependencies]
+rcgen = "0.13"
+serial_test = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

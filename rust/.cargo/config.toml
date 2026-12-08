@@ -1,0 +1,5 @@
+[env]
+# CMake 4 rejects the bundled SDL2's cmake_minimum_required < 3.5 unless told to allow it.
+CMAKE_POLICY_VERSION_MINIMUM = "3.5"
+# GCC defaults to C23, where SDL 2.0.x's `typedef enum { false, true } bool` no longer compiles.
+CFLAGS = "-std=gnu17"
